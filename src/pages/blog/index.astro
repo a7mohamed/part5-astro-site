@@ -1,0 +1,88 @@
+---
+// src/pages/blog/index.astro
+// Blog listing page - demonstrates rendering large amounts of content
+
+import MainLayout from '../../layouts/MainLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+
+// Get all blog posts from markdown files
+// This demonstrates Astro's ability to handle many content files efficiently
+const allPosts = await Astro.glob('../posts/*.md');
+
+// Sort by date (newest first)
+const sortedPosts = allPosts.sort((a, b) => 
+  new Date(b.frontmatter.date).valueOf() - new Date(a.frontmatter.date).valueOf()
+);
+
+const totalPosts = sortedPosts.length;
+---
+
+<MainLayout 
+  title="Blog | Astro Static Site"
+  description="Browse all blog posts"
+>
+  <div class="blog-header">
+    <h1>Blog Posts</h1>
+    <p class="post-count">
+      {totalPosts} {totalPosts === 1 ? 'post' : 'posts'} • All generated at build time
+    </p>
+  </div>
+
+  <div class="posts-grid">
+    {sortedPosts.map((post) => (
+      <BlogCard
+        title={post.frontmatter.title}
+        description={post.frontmatter.description}
+        url={post.url || ''}
+        date={post.frontmatter.date}
+      />
+    ))}
+  </div>
+
+  {totalPosts === 0 && (
+    <div class="no-posts">
+      <p>No blog posts yet. Check back soon!</p>
+    </div>
+  )}
+</MainLayout>
+
+<style>
+  .blog-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  
+  .blog-header h1 {
+    font-size: 3rem;
+    margin: 0;
+    color: #2d3748;
+  }
+  
+  .post-count {
+    font-size: 1.1rem;
+    color: #4a5568;
+    margin: 1rem 0;
+  }
+  
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+  
+  .no-posts {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #718096;
+  }
+  
+  @media (max-width: 768px) {
+    .blog-header h1 {
+      font-size: 2rem;
+    }
+    
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

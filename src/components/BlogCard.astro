@@ -1,0 +1,81 @@
+---
+// src/components/BlogCard.astro
+// Reusable blog card component - shows component reuse with many posts
+
+interface Props {
+  title: string;
+  description: string;
+  url: string;
+  date: string;
+}
+
+const { title, description, url, date } = Astro.props;
+
+// Format date
+const formattedDate = new Date(date).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric'
+});
+---
+
+<article class="blog-card">
+  <div class="card-content">
+    <time datetime={date}>{formattedDate}</time>
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <a href={url} class="read-more">Read More →</a>
+  </div>
+</article>
+
+<style>
+  .blog-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 100%;
+  }
+  
+  .blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+  
+  .card-content {
+    padding: 1.5rem;
+  }
+  
+  time {
+    font-size: 0.85rem;
+    color: #667eea;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  h3 {
+    margin: 0.5rem 0;
+    color: #2d3748;
+    font-size: 1.5rem;
+  }
+  
+  p {
+    color: #4a5568;
+    margin: 1rem 0;
+    line-height: 1.6;
+  }
+  
+  .read-more {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+  
+  .read-more:hover {
+    color: #764ba2;
+    text-decoration: underline;
+  }
+</style>

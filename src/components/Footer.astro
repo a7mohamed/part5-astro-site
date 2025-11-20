@@ -1,0 +1,38 @@
+---
+// src/components/Footer.astro
+// Reusable footer component used across all pages
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container">
+    <p>&copy; {currentYear} Astro Static Site. Built with Astro for CSE134B HW4.</p>
+    <p>Demonstrating static site generation with minimal JavaScript.</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: #2d3748;
+    color: #e2e8f0;
+    padding: 2rem 0;
+    margin-top: 4rem;
+    text-align: center;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  
+  p {
+    margin: 0.5rem 0;
+  }
+  
+  p:last-child {
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+// src/pages/about.astro
+// About page - demonstrates layout reuse
+
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout 
+  title="About | Astro Static Site"
+  description="Learn about this Astro demonstration site"
+>
+  <article class="about-content">
+    <h1>About This Site</h1>
+    
+    <section>
+      <h2>🚀 Built with Astro</h2>
+      <p>
+        This site demonstrates Astro's static site generation capabilities for CSE134B HW4 Part 5.
+        Astro is designed to deliver fast, content-focused websites with minimal JavaScript.
+      </p>
+    </section>
+
+    <section>
+      <h2>🎯 Key Features Demonstrated</h2>
+      <ul>
+        <li><strong>Component Reuse:</strong> Header, Footer, and BlogCard components used across multiple pages</li>
+        <li><strong>Layout System:</strong> MainLayout provides consistent structure for all pages</li>
+        <li><strong>Content Rendering:</strong> Multiple blog posts generated from markdown files</li>
+        <li><strong>Zero JS by Default:</strong> Static HTML generated at build time</li>
+        <li><strong>Fast Performance:</strong> No client-side JavaScript unless explicitly needed</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>📁 Project Structure</h2>
+      <ul>
+        <li><code>src/layouts/</code> - Reusable page layouts</li>
+        <li><code>src/components/</code> - Reusable UI components</li>
+        <li><code>src/pages/</code> - Routes and pages</li>
+        <li><code>src/pages/posts/</code> - Markdown blog posts</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>✨ Why Astro?</h2>
+      <p>
+        Astro excels at building content-heavy sites like blogs, documentation, and portfolios.
+        It ships zero JavaScript by default, making pages incredibly fast. Components are rendered
+        to static HTML at build time, resulting in excellent performance and SEO.
+      </p>
+    </section>
+
+    <div class="cta">
+      <a href="/blog" class="button">Explore Blog Posts →</a>
+    </div>
+  </article>
+</MainLayout>
+
+<style>
+  .about-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    color: #2d3748;
+    text-align: center;
+  }
+  
+  section {
+    margin: 3rem 0;
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  h2 {
+    color: #667eea;
+    margin-top: 0;
+  }
+  
+  ul {
+    line-height: 1.8;
+  }
+  
+  code {
+    background: #f7fafc;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    color: #667eea;
+  }
+  
+  .cta {
+    text-align: center;
+    margin: 4rem 0;
+  }
+  
+  .button {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  }
+  
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2rem;
+    }
+    
+    section {
+      padding: 1.5rem;
+    }
+  }
+</style>
